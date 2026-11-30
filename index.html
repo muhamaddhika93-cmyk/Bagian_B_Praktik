@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Petani Kopi Giri Mekar</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header id="beranda">
+        <div class="container header-inner">
+            <p class="eyebrow">KELOMPOK PETANI KOPI</p>
+            <h1>Sistem Informasi Petani Kopi Giri Mekar</h1>
+            <p>Pengelolaan data petani, luas lahan, dan hasil panen kopi.</p>
+        </div>
+    </header>
+    <nav aria-label="Navigasi utama">
+        <div class="container nav-inner">
+            <a href="#beranda">Beranda</a>
+            <a href="#data-petani">Data Petani</a>
+            <a href="#data-panen">Data Panen</a>
+            <a href="#kontak">Kontak</a>
+        </div>
+    </nav>
+    <main class="container">
+        <section aria-labelledby="ringkasan-title">
+            <h2 id="ringkasan-title">Ringkasan Perkebunan</h2>
+            <div class="summary">
+                <div class="stat"><span>Jumlah petani</span><strong id="total-petani">—</strong></div>
+                <div class="stat"><span>Total luas lahan (ha)</span><strong id="total-lahan">—</strong></div>
+                <div class="stat"><span>Total hasil panen (kg)</span><strong id="total-panen">—</strong></div>
+            </div>
+        </section>
+        <section id="data-petani" aria-labelledby="petani-title">
+            <h2 id="petani-title">Data Petani</h2>
+            <div class="petani-layout">
+                <div class="panel">
+                    <h3 id="form-title">Tambah Data Petani</h3>
+                    <form id="form-petani" novalidate>
+                        <input type="hidden" id="record-id">
+                        <label for="nama">Nama Petani</label>
+                        <input type="text" id="nama" name="nama" maxlength="100" required placeholder="Masukkan nama petani">
+                        <label for="kode">NIK atau ID Petani</label>
+                        <input type="text" id="kode" name="kode" maxlength="30" required placeholder="Contoh: PT004">
+                        <label for="alamat">Alamat</label>
+                        <textarea id="alamat" name="alamat" rows="3" maxlength="255" required placeholder="Masukkan alamat"></textarea>
+                        <label for="luas">Luas Lahan (hektare)</label>
+                        <input type="number" id="luas" name="luas" min="0.01" max="999999.99" step="0.01" required placeholder="Contoh: 1.50">
+                        <div class="form-actions">
+                            <button type="submit" id="simpan">Simpan</button>
+                            <button type="button" id="batal" class="secondary" hidden>Batal Edit</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="panel table-panel">
+                    <div class="table-heading">
+                        <h3>Daftar Petani</h3>
+                        <div class="search"><label for="cari">Cari nama petani</label><input type="search" id="cari" placeholder="Ketik nama petani..."></div>
+                    </div>
+                    <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel data petani">
+                        <table>
+                            <thead><tr><th>No</th><th>ID Petani</th><th>Nama Petani</th><th>Alamat</th><th>Luas Lahan (ha)</th><th>Aksi</th></tr></thead>
+                            <tbody id="tabel-petani"><tr><td colspan="6">Memuat data...</td></tr></tbody>
+                        </table>
+                    </div>
+                    <p id="jumlah-hasil" class="muted"></p>
+                </div>
+            </div>
+            <p id="pesan" role="status" aria-live="polite" hidden></p>
+            <div class="panel chart-panel">
+                <h3>Grafik Luas Lahan</h3>
+                <p class="muted">Per petani, dalam hektare (ha)</p>
+                <div id="grafik-lahan" class="chart"></div>
+            </div>
+        </section>
+        <section id="data-panen" aria-labelledby="panen-title">
+            <h2 id="panen-title">Data Panen</h2>
+            <div class="panen-layout">
+                <div class="panel">
+                    <h3>Daftar Hasil Panen</h3>
+                    <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel hasil panen">
+                        <table>
+                            <thead><tr><th>No</th><th>Nama Petani</th><th>Periode</th><th>Hasil (kg)</th></tr></thead>
+                            <tbody id="tabel-panen"><tr><td colspan="4">Memuat data...</td></tr></tbody>
+                        </table>
+                    </div>
+                    <p class="muted">Data panen contoh berasal dari database.</p>
+                </div>
+                <div class="panel">
+                    <h3>Grafik Hasil Panen</h3>
+                    <p class="muted">Total panen per petani, dalam kilogram (kg)</p>
+                    <div id="grafik-panen" class="chart harvest"></div>
+                </div>
+            </div>
+        </section>
+        <section id="kontak" class="panel" aria-labelledby="kontak-title">
+            <h2 id="kontak-title">Kontak</h2>
+            <p>Kelompok Petani Giri Mekar Senang</p>
+            <p class="muted">Untuk informasi lebih lanjut, silakan menghubungi pengurus kelompok petani. Nomor kontak belum tersedia pada studi kasus.</p>
+        </section>
+    </main>
+    <footer>Kelompok Petani Kopi Giri Mekar &bull; Sistem Informasi Petani</footer>
+</body>
+</html>
